@@ -20,8 +20,6 @@
 
 Päätin tehtävässä keskittyä tarkemmin tietokannan ja sovelluksen rautalankamallin suunnitteluun jo ennen varsinaisen koodin kirjoittamista. Tätä varten hahmottelin ensin yksinkertaisen tietokantarakenteen ja kysyin tekoälyltä siihen parannusehdotuksia. Alkuperäisessä suunnitelmassani en tehnyt erillistä _roundResult_-taulukkoa, mutta päädyin lisäämään tämän tekoälyltä saamieni neuvojen perustella. Lisäksi _participant_ ja _RoundResult_-taulujen liittäminen yhdistelmäavaimella oli tekoälyn antama vinkki.
 
-Tehtävä ei edellyttänyt Prisma ORM:in käyttöä, joten päätin jättää sen pois, koska halusin harjoitella SQL:n käyttöä.
-
 | `competition`      | Tyyppi      | Rajoite |
 | ------------------ | ----------- | ------- |
 | `competition_id`   | `integer`   | PK      |

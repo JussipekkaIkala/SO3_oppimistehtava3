@@ -1,0 +1,37 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Competition {
+  competition_id   Int      @id @default(autoincrement())
+  competition_name String
+  start_time       DateTime
+  number_of_rounds Int
+  participants    Participant[]
+}
+
+model Participant {
+  participant_id   Int    @id @default(autoincrement())
+  participant_name String
+  competition_id   Int
+  roundResults     RoundResult[]
+  competition     Competition @relation(fields: [competition_id], references: [competition_id])
+}
+
+model RoundResult {
+  round_number Int 
+  round_points Int
+  participant_id Int
+  participant Participant @relation(fields: [participant_id], references: [participant_id])
+  @@id([participant_id, round_number])
+}
