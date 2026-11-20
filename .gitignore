@@ -6,6 +6,10 @@ dist/
 dist-ssr/
 coverage/
 
+# Local database files
+/server/dev.db
+/server/dev.db-*
+
 # Local environment files
 .env
 .env.*
