@@ -14,7 +14,7 @@ competitionRouter.get('/participants', async(_req:Request, res:Response): Promis
     res.status(200).json(await prisma.participant.findMany());
 });
 
-competitionRouter.get('/round-results', async(_req:Request, res:Response): Promise<void> => {
+competitionRouter.get('/roundResults', async(_req:Request, res:Response): Promise<void> => {
     res.status(200).json(await prisma.roundResult.findMany());
 });
 
@@ -62,6 +62,20 @@ competitionRouter.post('/competitions', async(req:Request
             }});
     res.status(201).json(newCompetition);
 });
+
+// Posting a new round result to the database. 
+competitionRouter.post('/roundResults', async(req:Request, res:Response): Promise<void> => {
+    const newRoundResult = await prisma.roundResult.create({
+        data: {
+            round_number: req.body.round_number,
+            participant_id: req.body.participant_id,
+            round_points: req.body.round_points,
+        }
+
+    })
+    res.status(201).json(newRoundResult)
+})
+
 
 
 export default competitionRouter;

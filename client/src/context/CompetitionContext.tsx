@@ -40,6 +40,8 @@ export interface CompetitionContext {
   roundResult: RoundResult[];
   participant: Participant[];
   competition: Competition[];
+  activeCompetition: Competition | null;
+  trackRoundResult: (roundResult: RoundResult) => Promise<void>;
   startCompetition: (competition: NewCompetition) => Promise<void>;
   removeParticipantDialog: RemoveParticipantDialog;
   setRemoveParticipantDialog: (
@@ -57,11 +59,13 @@ interface Props {
   children: React.ReactNode;
 }
 
-// Provider creates the states for the competition, participants and round results. They all begin as empty arrays.
+// Provider creates the states needed when operating the application.
 export const CompetitionProvider = ({ children }: Props) => {
   const [competition, setCompetition] = useState<Competition[]>([]);
   const [participant, setParticipant] = useState<Participant[]>([]);
   const [roundResult, setRoundResult] = useState<RoundResult[]>([]);
+  const [activeCompetition, setActiveCompetition] =
+    useState<Competition | null>(null);
   const [removeParticipantDialog, setRemoveParticipantDialog] =
     useState<RemoveParticipantDialog>({
       participant: null,
@@ -77,15 +81,36 @@ export const CompetitionProvider = ({ children }: Props) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(competition),
     });
-
+    if (!reply.ok) {
+      throw new Error(
+        `Saving competition failed ${reply.status}, ${reply.statusText}`,
+      );
+    }
     const newCompetition: Competition = await reply.json();
 
     setCompetition((prev) => [...prev, newCompetition]);
+    setActiveCompetition(newCompetition);
   };
 
-  // SHOULD ADD A VERIFICATION TO USEFFECT IN CASE OF INCORRECT RESPONSES. WILL ADD IF I HAVE TIME.
+  // Function uses POST to add a new round result to the database
+  const trackRoundResult = async (roundResult: RoundResult): Promise<void> => {
+    const reply = await fetch("/api/roundResults", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(roundResult),
+    });
+    if (!reply.ok) {
+      //Checks that the reply is successfull
+      throw new Error(
+        `Saving round result failed: ${reply.status} ${reply.statusText}`,
+      );
+    }
+    const newRoundResult: RoundResult = await reply.json();
+    setRoundResult((prev) => [...prev, newRoundResult]);
+  };
+  //useEffect fetches competition from server when Provider is activated
   useEffect(() => {
-    let ignore = false;
+    let ignore: boolean = false;
 
     const startCompetition = async (): Promise<void> => {
       const reply = await fetch("/api/competitions");
@@ -100,6 +125,23 @@ export const CompetitionProvider = ({ children }: Props) => {
       ignore = true;
     };
   }, []);
+  // useEffect fetches the round results from server, when Provider is activated.
+  useEffect(() => {
+    let ignore: boolean = false;
+
+    const trackRoundResult = async (): Promise<void> => {
+      const reply = await fetch("/api/roundResults");
+      const data: RoundResult[] = await reply.json();
+
+      if (!ignore) {
+        setRoundResult(data);
+      }
+    };
+    trackRoundResult();
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   return (
     <CompetitionContext
@@ -110,6 +152,8 @@ export const CompetitionProvider = ({ children }: Props) => {
         startCompetition,
         removeParticipantDialog,
         setRemoveParticipantDialog,
+        trackRoundResult,
+        activeCompetition,
       }}
     >
       {children}

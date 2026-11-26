@@ -20,23 +20,22 @@ import {
   type NewCompetition,
 } from "../context/CompetitionContext";
 
-//Main function of the component
+//MAIN FUNCTION
 const StartCompetition = () => {
   const { startCompetition: createCompetition } = useCompetition();
-  const nameRef = useRef<HTMLInputElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null); // Holds reference to the competition name input.
 
   //USESTATES
   const [startDialog, setStartDialog] = useState<boolean>(false); //handles the opening dialog, which is used when adding information about a new game
   const [playerNumber, setPlayerNumber] = React.useState<number>(1); // Handles the dropdown menu, which is used when setting the bynber of players
   const [roundNumber, setRoundNumber] = React.useState<number>(1); // Handles the dropdown menu, which is used to set the number of rounds.
   const [playerNames, setPlayerNames] = React.useState<string[]>([""]); // String array, which is used when storing the player names.
+
   //START FUNCTION
   // Creates a new competition from the form data.
-  // Trims the competition name and stops if the name is empty.
   // The request uses the current time, one round, and an empty participant list.
   const handleStart = async () => {
-    const name = nameRef.current?.value.trim();
-
+    const name = nameRef.current?.value.trim(); // Trims the competition name and stops if the name is empty.
     if (!name) return;
 
     const participants = playerNames.map((playerName) => ({

@@ -2,8 +2,10 @@ import Heading from "./components/Heading";
 import { Container, CssBaseline, Stack } from "@mui/material";
 import StartCompetition from "./components/StartCompetition";
 import { useCompetition } from "./context/CompetitionContext";
+import Rounds from "./components/RoundScores";
 
 const App = () => {
+  const { activeCompetition } = useCompetition();
   return (
     <>
       <CssBaseline />
@@ -13,9 +15,8 @@ const App = () => {
         <Stack spacing={2}></Stack>
         <Heading scale="large"> Assignment 3</Heading>
         <Heading scale="small">Placeholder Title</Heading>
-        <StartCompetition />
-
-        {/* Stack arranges components evenly vertically . */}
+        {/*Verifies whether there's an ongoing competition. */}
+        {activeCompetition === null ? <StartCompetition /> : <Rounds />}
       </Container>
     </>
   );

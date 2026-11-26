@@ -42,3 +42,5 @@ Päätin tehtävässä keskittyä tarkemmin tietokannan ja sovelluksen rautalank
 - `round_result`-taulun `participant_id` ja `round_number` muodostavat yhdessä yhdistelmäpääavaimen. Näin samalla osallistujalla voi olla enintään yksi tulos kullakin kierroksella. Kilpailun kokonaispisteet voidaan laskea kierrostuloksista, joten niitä ei tarvitse tallentaa erikseen.
 
 - Kilpailussa pitää olla vähintään kaksi osallistujaa; tämä määrä tarkistetaan sovelluslogiikassa. Kierrosmäärän (1–10) ja kierrospisteiden (0–50) rajat voidaan asettaa tietokantarajoitteilla. Kierrosnumeron pitää lisäksi olla enintään kyseisen kilpailun kierrosmäärä; tämän ehdon tarkistaminen tehdään sovelluslogiikassa. Kilpailijoiden lukumäärää ei tallenneta erilliseen sarakkeeseen, vaan se voidaan laskea `participant`-taulusta.
+
+npx prisma studio --url "file://$(pwd)/dev.db"
