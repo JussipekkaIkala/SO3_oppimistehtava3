@@ -28,8 +28,14 @@ const StartCompetition = () => {
   //USESTATES
   const [startDialog, setStartDialog] = useState<boolean>(false); //handles the opening dialog, which is used when adding information about a new game
   const [playerNumber, setPlayerNumber] = React.useState<number>(1); // Handles the dropdown menu, which is used when setting the bynber of players
-  const [roundNumber, setRoundNumber] = React.useState<number>(1); // Handles the dropdown menu, which is used to set the number of rounds.
+  const [roundNumber, setRoundNumber] = React.useState<number>(0); // Handles the dropdown menu, which is used to set the number of rounds.
   const [playerNames, setPlayerNames] = React.useState<string[]>([""]); // String array, which is used when storing the player names.
+
+  const hasAtLeastTwoNames =
+    playerNames.filter((name) => name.trim() !== "").length >= 2;
+
+  const hasRoundsSelected = roundNumber > 0;
+  const isStartDisabled = !hasAtLeastTwoNames || !hasRoundsSelected;
 
   //START FUNCTION
   // Creates a new competition from the form data.
@@ -150,7 +156,11 @@ const StartCompetition = () => {
           </Stack>
         </DialogContent>
         <DialogActions>
-          <Button variant="contained" onClick={handleStart}>
+          <Button
+            variant="contained"
+            disabled={isStartDisabled}
+            onClick={handleStart}
+          >
             Start
           </Button>
         </DialogActions>

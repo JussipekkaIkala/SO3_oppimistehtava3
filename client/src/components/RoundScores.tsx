@@ -6,9 +6,11 @@ import {
   type RoundResult,
 } from "../context/CompetitionContext";
 
-//MAIN FUNCTION
+interface RoundScropesProp {
+  onGameFinished: () => void;
+}
 
-const FollowRoundResult = () => {
+const FollowRoundResult = ({ onGameFinished }: RoundScropesProp) => {
   const {
     activeCompetition,
     roundResult,
@@ -39,14 +41,18 @@ const FollowRoundResult = () => {
     );
   };
   //Function tracks the round number and returns if there's no active competition, or once the round limit has been reached.
-  const endRound = () => {
-    if (
-      !activeCompetition ||
-      activeCompetition.number_of_rounds <= roundNumber
-    ) {
+  const handleButtonClick = async () => {
+    if (!activeCompetition) {
       return;
     }
-    setRoundNumber((currentRound) => currentRound + 1);
+
+    await handleRoundResults();
+
+    if (roundNumber >= activeCompetition.number_of_rounds) {
+      onGameFinished();
+    } else {
+      setRoundNumber((currentRound) => currentRound + 1);
+    }
   };
 
   return (
@@ -102,14 +108,12 @@ const FollowRoundResult = () => {
             );
           })}
         </Stack>
+
         <Button
           variant="contained"
           size="large"
           sx={{ width: 200, padding: 1, margin: 5 }}
-          onClick={() => {
-            handleRoundResults();
-            endRound();
-          }}
+          onClick={handleButtonClick}
         >
           {activeCompetition && roundNumber < activeCompetition.number_of_rounds
             ? `Move to round ${roundNumber + 1}`

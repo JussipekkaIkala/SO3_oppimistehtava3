@@ -39,6 +39,7 @@ export interface RemoveParticipantDialog {
 export interface CompetitionContext {
   roundResult: RoundResult[];
   participant: Participant[];
+  returnToHome: () => void;
   competition: Competition[];
   activeCompetition: Competition | null;
   trackRoundResult: (roundResult: RoundResult) => Promise<void>;
@@ -59,11 +60,14 @@ interface Props {
   children: React.ReactNode;
 }
 
-// Provider creates the states needed when operating the application.
+// Provider creates the states needed when operating the application
 export const CompetitionProvider = ({ children }: Props) => {
   const [competition, setCompetition] = useState<Competition[]>([]);
   const [participant, setParticipant] = useState<Participant[]>([]);
   const [roundResult, setRoundResult] = useState<RoundResult[]>([]);
+  const returnToHome = (): void => {
+    setActiveCompetition(null);
+  };
   const [activeCompetition, setActiveCompetition] =
     useState<Competition | null>(null);
   const [removeParticipantDialog, setRemoveParticipantDialog] =
@@ -150,6 +154,7 @@ export const CompetitionProvider = ({ children }: Props) => {
         participant,
         competition,
         startCompetition,
+        returnToHome,
         removeParticipantDialog,
         setRemoveParticipantDialog,
         trackRoundResult,

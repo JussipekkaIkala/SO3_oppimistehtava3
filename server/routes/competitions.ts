@@ -7,7 +7,11 @@ const competitionRouter = express.Router();
 //GET 
 
 competitionRouter.get('/competitions', async(_req:Request, res:Response): Promise<void> => {
-    res.status(200).json(await prisma.competition.findMany());
+    res.status(200).json(await prisma.competition.findMany({
+        include: {
+            participants: true,
+        },
+    }));
 });
 
 competitionRouter.get('/participants', async(_req:Request, res:Response): Promise<void> => {
