@@ -7,6 +7,7 @@ import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
 import { CompetitionProvider } from "./context/CompetitionContext.tsx";
 
+// Make shared competition state available to the entire application.
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <CompetitionProvider>

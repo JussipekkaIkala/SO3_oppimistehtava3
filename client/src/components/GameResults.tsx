@@ -1,7 +1,6 @@
 import { Stack, Typography, Button } from "@mui/material";
 import type { Competition } from "../context/CompetitionContext";
 import { useCompetition } from "../context/CompetitionContext";
-import { useState } from "react";
 
 interface GameResultsProps {
   competition: Competition;
@@ -11,6 +10,7 @@ interface GameResultsProps {
 const GameResults = ({ competition, onBack }: GameResultsProps) => {
   const { roundResult } = useCompetition();
 
+  // Sum each participant's saved round scores, then rank from highest to lowest.
   const results = competition.participants
     .map((participant) => ({
       participant,
@@ -30,6 +30,7 @@ const GameResults = ({ competition, onBack }: GameResultsProps) => {
   );
 
   const highestScore = results[0]?.totalPoints;
+  // Include every participant who shares the highest score.
   const winners = hasResults
     ? results.filter((result) => result.totalPoints === highestScore)
     : [];
@@ -41,8 +42,7 @@ const GameResults = ({ competition, onBack }: GameResultsProps) => {
           {winners.length === 1 ? (
             <Typography>
               {" "}
-              Winner is {winners[0].participant.participant_name} with{" "}
-              {winners[0].totalPoints} points
+              Winner is {winners[0].participant.participant_name}
             </Typography>
           ) : winners.length > 1 ? (
             <Typography>

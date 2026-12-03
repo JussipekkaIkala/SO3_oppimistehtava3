@@ -1,4 +1,4 @@
-import { ListItemText, Accordion, Grid, Button } from "@mui/material";
+import { ListItemText, Accordion, Grid } from "@mui/material";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
@@ -24,6 +24,7 @@ const GamesList = ({ onShowSummary }: GamesListProps) => {
       setExpanded(isExpanded ? panel : false);
     };
 
+  // Sort a copy so rendering does not mutate the context-owned list.
   const sortGamesByDate = (): Competition[] =>
     [...competition].sort(
       (a, b) =>
@@ -64,12 +65,10 @@ const GamesList = ({ onShowSummary }: GamesListProps) => {
                       dateStyle: "short",
                       timeStyle: "short",
                     }).format(new Date(game.start_time))}
-
-                    // MUOTOIU TEHTY TEKOÄLYLLÄ. MUISTA RAPORTISSA
+                    onClick={() => onShowSummary(game)}
+                    sx={{ cursor: "pointer" }}
                   />
-                  <Button onClick={() => onShowSummary(game)}>
-                    Show summary
-                  </Button>
+                  {/* Let the parent choose which competition summary to display. */}
                 </Grid>
               ))}
             </Grid>

@@ -63,8 +63,9 @@ interface Props {
 // Provider creates the states needed when operating the application
 export const CompetitionProvider = ({ children }: Props) => {
   const [competition, setCompetition] = useState<Competition[]>([]);
-  const [participant, setParticipant] = useState<Participant[]>([]);
+  const [participant] = useState<Participant[]>([]);
   const [roundResult, setRoundResult] = useState<RoundResult[]>([]);
+  // Clear the active game so the app can return to its home view.
   const returnToHome = (): void => {
     setActiveCompetition(null);
   };
@@ -96,7 +97,7 @@ export const CompetitionProvider = ({ children }: Props) => {
     setActiveCompetition(newCompetition);
   };
 
-  // Function uses POST to add a new round result to the database
+  // Save a round score and keep the server response in shared state.
   const trackRoundResult = async (roundResult: RoundResult): Promise<void> => {
     const reply = await fetch("/api/roundResults", {
       method: "POST",
@@ -114,6 +115,7 @@ export const CompetitionProvider = ({ children }: Props) => {
   };
   //useEffect fetches competition from server when Provider is activated
   useEffect(() => {
+    // Ignore a response that arrives after the provider has unmounted.
     let ignore: boolean = false;
 
     const startCompetition = async (): Promise<void> => {
@@ -131,6 +133,7 @@ export const CompetitionProvider = ({ children }: Props) => {
   }, []);
   // useEffect fetches the round results from server, when Provider is activated.
   useEffect(() => {
+    // Ignore a response that arrives after the provider has unmounted.
     let ignore: boolean = false;
 
     const trackRoundResult = async (): Promise<void> => {
@@ -169,6 +172,7 @@ export const useCompetition = (): CompetitionContext => {
   const context = useContext(CompetitionContext);
 
   if (!context) {
+    // Fail fast when a component uses the hook outside its provider.
     throw new Error(
       "UseCompetition hook must be used inside CompetitionProvider",
     );

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import React from "react";
 import {
   Button,
@@ -20,28 +20,27 @@ import {
   type NewCompetition,
 } from "../context/CompetitionContext";
 
-//MAIN FUNCTION
 const StartCompetition = () => {
   const { startCompetition: createCompetition } = useCompetition();
-  const nameRef = useRef<HTMLInputElement>(null); // Holds reference to the competition name input.
 
-  //USESTATES
-  const [startDialog, setStartDialog] = useState<boolean>(false); //handles the opening dialog, which is used when adding information about a new game
-  const [playerNumber, setPlayerNumber] = React.useState<number>(1); // Handles the dropdown menu, which is used when setting the bynber of players
-  const [roundNumber, setRoundNumber] = React.useState<number>(0); // Handles the dropdown menu, which is used to set the number of rounds.
-  const [playerNames, setPlayerNames] = React.useState<string[]>([""]); // String array, which is used when storing the player names.
+  const [startDialog, setStartDialog] = useState(false);
+  const [competitionName, setCompetitionName] = useState("");
+  const [playerNumber, setPlayerNumber] = React.useState<number>(0);
+  const [roundNumber, setRoundNumber] = React.useState<number>(0);
+  const [playerNames, setPlayerNames] = React.useState<string[]>([""]);
 
-  const hasAtLeastTwoNames =
-    playerNames.filter((name) => name.trim() !== "").length >= 2;
-
+  const hasAtLeastTwoPlayers = playerNames.length >= 2;
+  const hasAllPlayerNames = playerNames.every((name) => name.trim() !== "");
   const hasRoundsSelected = roundNumber > 0;
-  const isStartDisabled = !hasAtLeastTwoNames || !hasRoundsSelected;
+  const isStartDisabled: boolean =
+    !competitionName.trim() ||
+    !hasAtLeastTwoPlayers ||
+    !hasAllPlayerNames ||
+    !hasRoundsSelected;
 
-  //START FUNCTION
-  // Creates a new competition from the form data.
-  // The request uses the current time, one round, and an empty participant list.
+  // Validate the form and submit the new competition.
   const handleStart = async () => {
-    const name = nameRef.current?.value.trim(); // Trims the competition name and stops if the name is empty.
+    const name = competitionName.trim();
     if (!name) return;
 
     const participants = playerNames.map((playerName) => ({
@@ -60,11 +59,9 @@ const StartCompetition = () => {
     await createCompetition(newCompetitionInfo);
     setStartDialog(false);
   };
-  //DROPDOWN MENU FUNCTIONS
 
+  // Resize the name list while preserving names that already have been entered.
   const handlePlayerNumber = (event: SelectChangeEvent<number>) => {
-    // Updates the selected player playerCount and keeps the player-name list in sync.
-    // Existing names are preserved, new entries are empty, and excess names are removed.
     const playerCount = event.target.value;
     setPlayerNumber(playerCount);
     setPlayerNames((previousNames) =>
@@ -74,6 +71,8 @@ const StartCompetition = () => {
       ),
     );
   };
+
+  // Store the selected number of rounds.
   const handleRoundNumber = (event: SelectChangeEvent<number>) => {
     const roundCount = event.target.value;
     setRoundNumber(roundCount);
@@ -92,8 +91,9 @@ const StartCompetition = () => {
               id="name"
               label="competition name"
               variant="filled"
-              inputRef={nameRef}
-            ></TextField>
+              value={competitionName}
+              onChange={(event) => setCompetitionName(event.target.value)}
+            />
             <Stack spacing={2} direction="row">
               <FormControl fullWidth>
                 <InputLabel id="how-many-players">Players</InputLabel>
@@ -123,6 +123,12 @@ const StartCompetition = () => {
                   id="round"
                   value={roundNumber}
                   label="round"
+                  disabled={
+                    !playerNumber ||
+                    playerNumber < 1 ||
+                    playerNumber > 10 ||
+                    !playerNames.every((name) => name.trim() !== "")
+                  }
                   onChange={handleRoundNumber}
                 >
                   <MenuItem value={1}>1</MenuItem>
@@ -139,12 +145,15 @@ const StartCompetition = () => {
               </FormControl>
             </Stack>
             <Stack spacing={2}>
+              {/* Each participant field stays in sync with the names used for validation. */}
               {playerNames.map((name, index) => (
                 <TextField
                   key={index}
                   id={`player-${index}`}
                   label={`Player ${index + 1}`}
                   value={name}
+                  // Unlock a field only after the previous participant has entered a name.
+                  disabled={index > 0 && !playerNames[index - 1].trim()}
                   onChange={(event) => {
                     const updatedNames = [...playerNames];
                     updatedNames[index] = event.target.value;
@@ -163,6 +172,7 @@ const StartCompetition = () => {
           >
             Start
           </Button>
+          <Button onClick={() => setStartDialog(false)}>Close</Button>
         </DialogActions>
       </Dialog>
     </>

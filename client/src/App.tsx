@@ -40,6 +40,7 @@ const App = () => {
           <Heading scale="large"> Assignment 3</Heading>
           <Heading scale="small"> Darts competition</Heading>
 
+          {/* Show the home screen, active round entry, or game results as appropriate. */}
           {activeCompetition === null ? (
             <>
               <StartCompetition />

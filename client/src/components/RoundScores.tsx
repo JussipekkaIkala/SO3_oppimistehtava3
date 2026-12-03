@@ -6,11 +6,11 @@ import {
   type RoundResult,
 } from "../context/CompetitionContext";
 
-interface RoundScropesProp {
+interface RoundScoresPropr {
   onGameFinished: () => void;
 }
 
-const FollowRoundResult = ({ onGameFinished }: RoundScropesProp) => {
+const FollowRoundResult = ({ onGameFinished }: RoundScoresPropr) => {
   const {
     activeCompetition,
     roundResult,
@@ -18,13 +18,12 @@ const FollowRoundResult = ({ onGameFinished }: RoundScropesProp) => {
   } = useCompetition();
 
   const [roundNumber, setRoundNumber] = React.useState<number>(1);
-  // Stores each participant's score input, keyed by participant ID.
+  // Keep the current round's input values separate from the saved results.
   const [scoresByParticipant, setScoresByParticipant] = React.useState<
     Record<number, string>
   >({});
 
-  //Function creates new round results for a single round
-  // TÄSSÄ KÄYTETTY TEKOÄLYÄ. MUISTA RAPORTISSA!!!
+  // Save one score for each participant in the current round.
   const handleRoundResults = async () => {
     if (!activeCompetition) {
       return null;
@@ -40,17 +39,18 @@ const FollowRoundResult = ({ onGameFinished }: RoundScropesProp) => {
       roundResultInfos.map((result) => saveRoundResult(result)),
     );
   };
-  //Function tracks the round number and returns if there's no active competition, or once the round limit has been reached.
+
+  // Wait for all scores to save before advancing or finishing the game.
   const handleButtonClick = async () => {
     if (!activeCompetition) {
       return;
     }
 
     await handleRoundResults();
-
     if (roundNumber >= activeCompetition.number_of_rounds) {
       onGameFinished();
     } else {
+      setScoresByParticipant({});
       setRoundNumber((currentRound) => currentRound + 1);
     }
   };
@@ -62,6 +62,7 @@ const FollowRoundResult = ({ onGameFinished }: RoundScropesProp) => {
 
         <Stack spacing={2} direction="column">
           {activeCompetition?.participants.map((participant) => {
+            // Calculate this participant's total from all saved rounds.
             const totalPoints = roundResult
               .filter(
                 (result) =>
@@ -91,7 +92,7 @@ const FollowRoundResult = ({ onGameFinished }: RoundScropesProp) => {
                     <Typography>Total points: {totalPoints}</Typography>
                   </Stack>
                   <TextField
-                    label={participant.participant_name}
+                    label={`${participant.participant_name} total / 5 throws`}
                     type="number"
                     value={
                       scoresByParticipant[participant.participant_id] ?? ""
@@ -114,6 +115,16 @@ const FollowRoundResult = ({ onGameFinished }: RoundScropesProp) => {
           size="large"
           sx={{ width: 200, padding: 1, margin: 5 }}
           onClick={handleButtonClick}
+          disabled={
+            activeCompetition?.participants.some(
+              (participant) => !scoresByParticipant[participant.participant_id],
+            ) ||
+            activeCompetition?.participants.some(
+              (participant) =>
+                Number(scoresByParticipant[participant.participant_id]) > 50 ||
+                Number(scoresByParticipant[participant.participant_id]) < 0,
+            )
+          }
         >
           {activeCompetition && roundNumber < activeCompetition.number_of_rounds
             ? `Move to round ${roundNumber + 1}`

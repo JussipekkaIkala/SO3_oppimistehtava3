@@ -6,6 +6,7 @@ const competitionRouter = express.Router();
 
 //GET 
 
+// Include participants because the client summary displays each competition's roster.
 competitionRouter.get('/competitions', async(_req:Request, res:Response): Promise<void> => {
     res.status(200).json(await prisma.competition.findMany({
         include: {
@@ -42,7 +43,7 @@ Lopuksi palvelin vähettää HTTP 201 -vastauksen ja luodun kilpailun JSON-muodo
 competitionRouter.post('/competitions', async(req:Request
     , res:Response): Promise<void> => {
     const numberOfRounds = req.body.number_of_rounds; // Takes number of rounds from the request body
-    // Validate the number of rounds to ensure it is an integer between 1-10. If not, return a 400 error with a message. 
+    // Reject invalid round counts before creating database records.
     if (typeof numberOfRounds !== "number" ||  !Number.isInteger(numberOfRounds) || numberOfRounds < 1 || numberOfRounds > 10) {
         res.status(400).json({ error: "Invalid number of rounds. Please enter a number between 1 and 10." });
         return;
@@ -67,7 +68,7 @@ competitionRouter.post('/competitions', async(req:Request
     res.status(201).json(newCompetition);
 });
 
-// Posting a new round result to the database. 
+// Store one participant's score for the submitted round.
 competitionRouter.post('/roundResults', async(req:Request, res:Response): Promise<void> => {
     const newRoundResult = await prisma.roundResult.create({
         data: {
