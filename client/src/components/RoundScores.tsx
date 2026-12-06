@@ -127,7 +127,7 @@ const FollowRoundResult = ({ onGameFinished }: RoundScoresPropr) => {
           }
         >
           {activeCompetition && roundNumber < activeCompetition.number_of_rounds
-            ? `Move to round ${roundNumber + 1}`
+            ? `Move to round ${roundNumber + 1} / ${activeCompetition.number_of_rounds}`
             : "End game"}
         </Button>
       </Stack>

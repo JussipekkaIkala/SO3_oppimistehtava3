@@ -4,16 +4,13 @@
 
 ## Omat huomioni
 
-Toteutin koodin englannin kielellä, koska tavoitteenani on käyttää työtä myös taidonnäytteenä harjoittelupaikkaa hakiessa ja koin englannin kielisen toteutuksen olevan monikäyttöisempi tätä varten. Raportointi on kuitenkin toteutettu suomeksi, sillä kyseessä on suomen kielistä opintojaksoa varten tehty toteutus.
+Toteutin koodin englannin kielellä, koska tavoitteenani on käyttää työtä myös taidonnäytteenä harjoittelupaikkaa hakiessa ja koin englannin kielisen toteutuksen olevan monikäyttöisempi tätä varten. Raportointi on kuitenkin toteutettu suomeksi, sillä kyseessä on suomen kielistä opintojaksoa varten tehty toteutus. Tehtävä oli varsin laaja ja isotöinen raportoida, joten toteutin vain sovelluksen perusvaatimukset.
 
-Tekoälyä on tehtävässä käytetty käsitteiden selventämiseen ja vinkkien hakemiseen. Pääosin käytin sanallisia ohjeita, esimerkiksi seuraavan kaltaisilla prompteilla: _"Olet sovellusohjelmoinnin AMK-tason kurssiopettaja. Tehtävänäsi on antaa opiskelijalle vihjeitä sanallisesti. Älä vastaa koodilla, äläkä tee muutoksia koodiini editorissa. Anna neuvoja (ratkaistava ongelman) toteutukseen._ Koodi on siis suurimmalta osin itseni kirjoittamaa, mutta joissain tapauksissa olen joutunut hyödyntämään tekoälyn tuottaamaa koodia. Ilmoitan näistä jokaisen ratkaistavan vaatimuksen jälkeisissä huomioissa. Lisäksi pyysin työn loppupuolella tekoälyä tekemään selventäviä kommentteja koodini yhteyteen raportoinnin helpottamaksi.
-
-Raportista tuli varsin pitkä, sillä tehtävä on laaja ja olen pyrkinyt selittämään jokaisen toiminnallisen vaatimuksen mahdollisimman tarkasti. Toteutuksessani vastasin tehtävän asettamiin perusvaatimuksiin, sillä aika ei riittänyt vapaaehtoisten vaatimusten toteuttamiseen.
+Tekoälyä on tehtävässä käytetty käsitteiden selventämiseen ja vinkkien hakemiseen. Pääosin käytin sanallisia ohjeita esimerkiksi seuraavan kaltaisilla prompteilla: _"Olet sovellusohjelmoinnin AMK-tason kurssiopettaja. Tehtävänäsi on antaa opiskelijalle sanallisia ohjeita. Älä vastaa koodilla, äläkä tee muutoksia koodiini editorissa. Anna neuvoja [Kuvaus ratkaistavasta ongelmasta] toteutukseen._ Koodi on siis suurimmalta osin itseni kirjoittamaa, mutta joissain tapauksissa olen joutunut hyödyntämään tekoälyn tuottamaa koodia. Ilmoitan näistä jokaisen ratkaistavan vaatimuksen jälkeisissä lisähuomioissa. Lisäksi pyysin työn loppupuolella tekoälyä tekemään selventäviä kommentteja koodini yhteyteen. Käytin tekoälyn tekemiä kommentteja raportointia helpottaakseni ja saadakseni käytännön esimerkkejä hyvistä kommentointiperiaatteista.
 
 ## Sisällysluettelo
 
 - [Perusvaatimukset](#perusvaatimukset)
-- [Vaatimusten ratkaisut](#vaatimusten-ratkaisut)
   - [Vaatimus 1 – Kilpailujen aikajärjestys ja tietojen näyttäminen](#vaatimus-1)
     - [Kilpailujen asettaminen aikajärjestykseen](#kilpailujen-asettaminen-aikajärjestykseen)
     - [Kilpailutietojen näyttäminen](#kilpailutietojen-näyttäminen)
@@ -34,7 +31,7 @@ Raportista tuli varsin pitkä, sillä tehtävä on laaja ja olen pyrkinyt selitt
 - Kilpailijoiden jälkeen syötetään pelattavien kierrosten määrä (1-10), joka kysytään vapaavalinnaisella komponentilla.
 - Valmis kilpailijalista ja kierrosmäärä vahvistetaan "Aloita kilpailu" -painikkeella. Listassa täytyy olla vähintään kaksi nimeä ja valittu kierrosmäärä ennen kuin painike aktivoituu.
 
-3. Kierroskohtaisessa näkymässä otsikkona on kyseisen kierroksen numero/kokonaiskierrokset esim. "Kierros 1/5". Otsikon alla on kilpailjat listattuna allekain, syöttökentät kilpailijoiden tällä kierroksella saamien pisteiden määrälle ja tähän asti kerättyjen pisteiden kokonaismäärä kilpailijakohtaisesti. Tikanheittokilpailun muotona on suomalainen "mökkitikka", jossa jokaisella kierroksella heitetään 5 tikkaa ja pisteitä voi tulla 0-50. Vain kierroksen yhteistulos kirjataan, ei yksittäisiä heittoja.
+3. Kierroskohtaisessa näkymässä otsikkona on kyseisen kierroksen numero/kokonaiskierrokset esim. "Kierros 1/5". Otsikon alla on kilpailijat listattuna allekkain, syöttökentät kilpailijoiden tällä kierroksella saamien pisteiden määrälle ja tähän asti kerättyjen pisteiden kokonaismäärä kilpailijakohtaisesti. Tikanheittokilpailun muotona on suomalainen "mökkitikka", jossa jokaisella kierroksella heitetään 5 tikkaa ja pisteitä voi tulla 0-50. Vain kierroksen yhteistulos kirjataan, ei yksittäisiä heittoja.
 4. Tulosten syöttäminen vahvistetaan painikkeella "Siirry kierrokseen x/y", jossa luvut tulevat pelin mukaan. Viimeisellä kierroksella painikkeessa lukee "Näytä lopputulokset"
 5. Lopputulosnäkymässä osallistujalista on järjestetty pisteiden mukaan voittajasta alkaen. Kilpailun voittaja(t) nimetään erikseen listan yllä esim. "Kilpailun voitti Mikko!". Ota huomioon tasapelin mahdollisuus.
 6. Lopputulosnäkymästä voidaan palata sovelluksen etusivulle ja pelattu kilpailu tulee näkyviin listaukseen. Kilpailun nimeä painamalla saa näkyviin koosteen kilpailusta.
@@ -45,9 +42,31 @@ Raportista tuli varsin pitkä, sillä tehtävä on laaja ja olen pyrkinyt selitt
 
 ### Kilpailujen asettaminen aikajärjestykseen
 
-Sovelluksen aloitusnäkymä on luotu komponentissa **GamesList.tsx**
+Kilpailulista on luotu komponentissa **GamesList.tsx**, joka näytetään osana aloitusnäkymää.
 
-Kilpailujen asettaminen aikajärjestykseen tehdään funktiolla. **sortGamesByDate**,
+Kilpailut haetaan palvelimelta sovelluksen alustuksen yhteydessä. Kontekstitiedoston **useEffect**-hook tekee GET-pyynnön osoitteeseen **/api/competitions** ja tallentaa vastauksena saadut kilpailut **competition**-tilaan. Palvelimen reitti palauttaa tietokannasta haetut kilpailut osallistujatietoineen. Esittelen kontekstitiedoston funktioiden toimintaa tarkemmin vaatimusta 2 raportoidessa.
+
+```TypeScript
+useEffect(() => {
+  let ignore: boolean = false;
+
+  const startCompetition = async (): Promise<void> => {
+    const reply = await fetch("/api/competitions");
+    const data: Competition[] = await reply.json();
+
+    if (!ignore) {
+      setCompetition(data);
+    }
+  };
+
+  startCompetition();
+  return () => {
+    ignore = true;
+  };
+}, []);
+```
+
+Haetut kilpailutiedot järjestetään **sortGamesByDate**-funktiolla.
 
 ```TypeScript
   const sortGamesByDate = (): Competition[] =>
@@ -57,9 +76,7 @@ Kilpailujen asettaminen aikajärjestykseen tehdään funktiolla. **sortGamesByDa
     );
 ```
 
-Funktio luo spread-operaattorilla (...) uuden taulukon, joka asetetaan järjestykseen sort()-metodilla. Koska **start_time** on rajapinnassa määritelty merkkijonoksi, käytetään parametrien **a** ja **b** yhteydessä **new Date** operaatiota, jolloin merkkijonojen arvo saadaan muutettua päivämääräksi. **.getTime()** muuttaa päivämäärän millisekunneiksi, jolloin niiden arvoja voidaan vertailla. Vertailufunktiossa käytetään parametrien **b** ja **a** erotusta, jolloin uusin aloitusaika tulee ensimmäiseksi.
-
-Järjestelty taulukko noudattaa **CompetitionContext.tsx** komponentissa määriteltyä **Competition**-rajapintaa.
+Funktio kopioi **competition**-taulukon spread-operaattorilla ja järjestää kopion sort()-metodilla. Koska **start_time** on merkkijono, **new Date(...)** muodostaa siitä päivämääräolion ja **getTime()** palauttaa päivämäärän ajan millisekunteina. Vertailussa vähennetään parametrina annetun kilpailun **a** aika kilpailun **b**-ajasta, jolloin uudempi aloitusaika näytetään ensin. Näin lajittelu kohdistuu kopioon, eikä muuta **competition**-tilan alkuperäistä taulukkoa. Järjestelty taulukko noudattaa **CompetitionContext.tsx**-tiedostossa määriteltyä **Competition**-rajapintaa.
 
 ```TypeScript
 
@@ -74,7 +91,7 @@ export interface Competition {
 
 ### Kilpailutietojen näyttäminen
 
-Koska kilpailuja voi tallentua tietokantaan hyvin paljon, käytin listan muotoilussa **Accordion**-komponenttia, jolloin käyttäjä saa koko listan näkyviin erillistä otsikkotekstiä klikkaamalla, eikä käyttöliittymän etusivusta tule liian sekava.
+Koska kilpailuja voi tallentua tietokantaan hyvin paljon, käytin listan muotoilussa **Accordion**-komponenttia, jolloin lista näytetään vasta erillistä otsikkotekstiä klikatessa, eikä käyttöliittymän etusivusta tule liian sekava.
 
 ```JSX
  <>
@@ -94,7 +111,7 @@ Koska kilpailuja voi tallentua tietokantaan hyvin paljon, käytin listan muotoil
     </>
 ```
 
-Samasta syystä järjestin listaelementit **Grid**-avulla
+Listanäkymä muodostetaan käymällä **sortGamesByDate**-funktion palauttaman kilpailutaulukon alkiot läpi map-metodilla. Jokaisesta kilpailuoliosta muodostetaan näkymään Grid-elementti.
 
 ```JSX
 <>
@@ -118,18 +135,33 @@ Samasta syystä järjestin listaelementit **Grid**-avulla
 </>
 ```
 
-Listaelementit muotoillaan uudeksti taulukoksi käymällä **sortGamesByDate** funktion luoma taulukko map-metodilla. Tällöin saatu uusi taulukko noudattaa Competition rajapintaa.
+- **size={{ xs: 12, sm: 6, md: 4 }}** Määrittää kuinka suuren osan ruudukon rivistä elementti vie eri näyttöleveyksillä. Pienemmillä leveys on koko rivi, keskisuurilla puoli riviä ja suuremmilla näytöillä kolmasosan.
+- **key={game.competition_id}** antaa Reactille kilpailulistaelementin yksilöivän tunnisteen.
+- **primary={game.competition_name}** Näyttää kilpailun nimen päätekstinä
+- **secondary={...}** Näyttää aloitusajan päätekstin alapuolella.
+- **new Intl.DateTimeFormat("fi-FI")** käyttää suomalaista muotoilua.
+- **dateStyle** ja **timeStyle** Määrittelevät lyhyen esitystavan.
+- **onClick={() => onShowSummary(game)}** välittää klikattavan kilpailun propina tuodulla **onShowSummary**-funktiolle. App.tsx tallentaa valitun kilpailun tilaan, minkä jälkeen **App.tsx**-komponentin dialogi avautuu ja näyttää kilpailun yhteenvedon.
 
-- **size={{ xs: 12, sm: 6, md: 4 }}** Määrittelee taulukon sarakkeen leveyden siten, että isommilla näytöillä sarakkeen leveydeksi tulee kolmasosa rivistä, keskisuurilla näytöillä puolet rivistä ja pienemmillä näytöillä koko rivin leveys. Täten kilpailulista on siistimpi ja helpommin tarkasteltavissa.
-- **key={game.competition_id}** Hakee kyseessä olevan kilpailun id-numeron ja asettaa sen listan avaimeksi.
-- **primary={game.competition_name}** Hakee kilpailun nimen ja asettaa sen listan päätekstiksi.
-- **secondary={new Intl.DateTimeFormat("fi-FI)"** muotoilee kilpailun aloitusajan suomalaisessa päivämäärä- ja kellonaikamuodossa päätekstin alapuolelle.
-- **dateStyle** ja **timeStyle** on molemmat asetettu muotoon "short", jolloin ne näkyvät lyhyessä muodossa.
-- **onClick={() => onShowSummary(game)}** kutsuu **onShowSummary**-funktiota, jonka avulla käyttäjä saa näkyviin haluamansa pelin tiedot kilpailua klikkaamalla. Esittelen funktion tarkemman toiminnan raporttini myöhemmässä vaiheessa.
+```JSX
+<>
+  <StartCompetition />
+  <GamesList onShowSummary={setSelectedCompetition} />
+  <Dialog
+    open={selectedCompetition !== null}
+    onClose={() => setSelectedCompetition(null)}
+    fullWidth
+    maxWidth="sm"
+  >
+```
 
-  ![Käyttöliittymän etusivun kilpailulista](image.png)
+![Käyttöliittymän etusivun kilpailulista](readmeImages/image.png)
 
-> **HUOMIO** Taulukon sarakkeiden asettelun ja päivämäärien esittämisessä on käytetty apuna tekoälyn tuottamaa koodia, koska en itse ymmärtänyt täysin, miten ne tulisi toteuttaa. Responsiivisen suunnittelun käyttö ei tehtävän näkökulmasta olisi ollut tarpeellinen, mutta päätin sisällyttää sen mukaan harjoituksen vuoksi.
+![Käyttöliittymän kilpailuyhteenveto](readmeImages/image-8.png)
+
+> **HUOMIO**: Toteutuksessani käyttäjä syöttää kilpailun nimen kilpailua luodessaan. Nimeä ei siis muodosteta automaattisesti, mutta toteutukseni täyttää nähdäkseni tehtävän vaatimuksen, sillä automaattinen nimenmuodostus ei ollut pakollinen.
+
+> **HUOMIO1**: Taulukon sarakkeiden asettelun ja päivämäärien esittämisessä on käytetty apuna tekoälyn tuottamaa koodia, koska en itse ymmärtänyt täysin, miten ne tulisi toteuttaa. Responsiivisen suunnittelun käyttö ei tehtävän näkökulmasta olisi ollut tarpeellinen, mutta päätin sisällyttää sen mukaan harjoituksen vuoksi.
 
 ## Vaatimus 2.
 
@@ -149,9 +181,9 @@ competitionRouter.post('/competitions', async(req:Request
     }
 ```
 
-Pyyntö käsitellään asynkronisesti reittiin **'/competitions'**. Kierrosmäärä haetaan käyttäjän pyynnöstä ja tallennetaan muuttujaan **numberOfRounds**. Syöte validoidaan ehtorakenteessa, jossa **typeof numberOfRounds !== "number"** tarkistaa, ettei arvo ole muuta tyyppiä kuin numero. **!Number.isInteger(numberOfRounds)** varmistaa, ettei kyseessä ole desimaaliluku ja **numberOfRounds < 1 || numberOfRounds > 10) {** tarkistaa, että kierrosten määrä on vähintään 1 ja enintään 10. Mikäli jokin ehdoista toteutuu, **res.status(400).json** lähettäää virhevastauksen JSON-muodossa ja **return** keskeyttää suorituksen.
+Pyyntö käsitellään asynkronisesti reittiin **'/competitions'**. Kierrosmäärä luetaan palvelimelle lähetetyn pyynnön rungosta ja tallennetaan muuttujaan **numberOfRounds**. Ehto **typeof numberOfRounds !== "number"** tarkistaa, ettei arvo ole muuta tyyppiä kuin numero. Muut ehdot tarkistavat, onko arvo kokonaisluku ja välillä 1-10. Mikäli jokin virheellisyyttä tarkistavista ehdoista toteutuu **res.status(400).json** lähettää virhevastauksen JSON-muodossa ja **return** päättää reittikäsittelijän suorituksen
 
-Uusi kilpailu lisätään tietokantaan **newCompetition**- muuttujassa.
+Uusi kilpailu luodaan tietokantaan, ja luodun kilpailun tiedot tallennetaan **newCompetition**- muuttujaan.
 
 ```TypeScript
   const newCompetition = await prisma.competition.create({
@@ -174,13 +206,11 @@ Uusi kilpailu lisätään tietokantaan **newCompetition**- muuttujassa.
     res.status(201).json(newCompetition);
 ```
 
-Tallennettavat kilpailutiedottiedot määritellään **data**- lohkossa, johon lisätään kilpailun nimi, aloitusaika päivämääräoliona, käyttäjän syöttämä kierrosmäärä sekä osallistujat.
-Osallistujia syöttäessä käyttäjän antamasta osallistujalistasta luodaan map-metodilla uusi taulukko, jolloin jokaisesta osalistujasta muodostetaan olio, joka tallennetaan tietokantaan create-operaation yhteydessä. **include: {participants: true,}});** Määrittelee, että uuden kilpailun lisäksi palautetaan myös siihen liittyvät osallistujat. Lopuksi vastauksena lähetetään onnistumisesta kertova HTTP 201- tilakoodi sekä luodun kilpailun tiedot JSON-muodossa.
+Tallennettavat kilpailutiedot määritellään **data**- lohkossa, johon lisätään kilpailun nimi, aloitusaika Date-oliona, kierrosmäärä sekä osallistujat. Osallistujalistasta muodostetaan map-metodilla uusi taulukko, jonka jokainen alkio sisältää osallistujan nimen. Prisma luo osallistujat kilpailun luomisen yhteydessä. **include: {participants: true,}});** Määrittelee, että uuden kilpailun lisäksi palautetaan myös siihen liittyvät osallistujat. Lopuksi vastauksena lähetetään onnistumisesta kertova HTTP 201- tilakoodi sekä luodun kilpailun tiedot JSON-muodossa.
 
 Uuden kilpailun tiedot lähetetään palvelimelle kontekstitiedostoon luodulla asynkronisella **startCompetition**-funktiolla.
 
 ```TypeScript
-//Post-pyynnön lähettäminen palvelimelle
  const startCompetition = async (
     competition: NewCompetition,
   ): Promise<void> => {
@@ -202,7 +232,7 @@ Uuden kilpailun tiedot lähetetään palvelimelle kontekstitiedostoon luodulla a
 
 ```
 
-Funktio noudattaa kontekstitiedostossa määriteltyä NewCompetition-rajapintaa, jolloin sen tulee vastaanottaa kilpailun nimi, aloitusaika, kierrosmäärä sekä osallistujataulukko.
+Funktion parametrin tyyppi on kontekstitiedostossa määritelty **NewCompetition**. Parametri sisältää kilpailun nimen, aloitusajan, kierrosmäärän ja osallistujien nimet.
 
 ```TypeScript
 // NewCompetition-rajapinta
@@ -214,11 +244,11 @@ export interface NewCompetition {
 }
 ```
 
-POST-pyyntö lähetetään muuttujassa **reply** osoitteeseen **/api/competitions**. **POST**. **headers: { "Content-Type": "application/json" }** kertoo, että lähetettävä data on JSON-muodossa ja **body: JSON.stringify(competition)** muuntaa lähetettävän olion JSON-merkkijonoksi. Ehtorakenne tarkistaa, että palvelimen vasstaus on onnistunut. Mikäli HTTP-pyyntö ei syystä tai toisesta onnistunut,**throw new Error** muodostaa virheen, keskeyttää funktion suorittamisen ja lähettää virheilmoituksen. Muussa tapauksessa **setCompetition((prev) => [...prev, newCompetition]);** päivittää kilpailutiedot sovelluksen yhteiseen **competition**-tilaan liomalla uuden taulukon, johon kopioidaan kaikki aikaisemmat kilpailut sekä uusi kilpailu. Lopuksi **setActiveCompetition(newCompetition);** asettaa juuri luodun kilpailun aktiivista kilpailua merkitsevään **activeCompetition** tilaan.
+fetch-kutsu lähettää POST-pyynnön osoitteeseen **/api/competitions**. Palvelimen vastausta tallennetaan **reply**-muuttujaan. **"Content-Type"** otsake kertoo, että pyynnön runko on JSON-muodossa ja **body: JSON.stringify(competition)** muuntaa lähetettävän olion JSON-merkkijonoksi. Ehtorakenne tarkistaa, onnistuiko palvelimen vastaus. Jos vastaus ei onnistunut,**throw new Error** heittää virheen ja funktion suoritus keskeytyy. Onnistuneen vastauksen jälkeen **setCompetition** päivittää yhteisen **competition**-tilan luomalla uuden taulukon. Siihen kopioidaan aiemmat kilpailut ja lisätään palvelimelta palautunut uusi kilpailu. Lopuksi **setActiveCompetition(newCompetition);** asettaa luodun kilpailun aktiivista kilpailua merkitsevään **activeCompetition** tilaan.
 
 ### Uuden kilpailun aloituslomake.
 
-Uuden kilpailun aloittaminen toteutettiin **StartCompetition.tsx**-komponentissa, johon tuotiin aluksi kontekstitiedostosta **useCompetition**-funktio sekä **newCompetition**-rajapinta. Näin ollen rajapintaa ja kilpailuun liittyviä funktioita voidaan hyödyntää osana komponenttia.
+Uuden kilpailun aloittaminen toteutettiin **StartCompetition.tsx**-komponentissa, johon tuotiin kontekstitiedostosta **useCompetition**-funktio sekä **NewCompetition**-tyyppi. Näin ollen rajapintaa ja kilpailuun liittyviä funktioita voidaan hyödyntää osana komponenttia.
 
 ```TypeScript
 import {
@@ -233,9 +263,7 @@ Kontekstista saadaan tällöin haettua aiemmin esitelty **startCompetition**-fun
 const { startCompetition: createCompetition } = useCompetition();
 ```
 
-Kilpailun tiedot syötetään Dialog-ikkunassa, joka avataan, kun aloitupainikkeen onClick-käsittelijä asettaa **startDialog**-tilan arvoksi **true**.
-
-Dialogissa käyttäjälle näytetään tekstikenttä, johon hän voi syöttää kilpailun nimen, jonka **onChange**-käsittelijä välittää **CompetitionName**-tilamuuttujalle.
+Kilpailun tiedot syötetään Dialog-ikkunassa, joka avataan, kun aloituspainikkeen onClick-käsittelijä asettaa **startDialog**-tilan arvoksi **true**. Dialogissa käyttäjä voi syöttää kilpailun nimen. Tekstikentän onChange-käsittelijä päivittää **competitionName**-tilamuuttujan arvon.
 
 ```JSX
 <>
@@ -258,10 +286,11 @@ Dialogissa käyttäjälle näytetään tekstikenttä, johon hän voi syöttää 
       </>
 ```
 
-Pelaajien lukumäärän syöttäminen toteutetaan alasvetovalikolla, josta käyttäjä voi valita 1-10 pelaajaa. Käyttäjän valitsema pelaajamäärä tuo näkyviin valitun määrän tekstikenttiä, joihin pelaajien nimet syötetään.
-![Pelaajien määrän syöttäminen käyttöliittymässä](image-1.png)
+Pelaajien lukumäärän syöttäminen toteutetaan alasvetovalikolla, josta käyttäjä voi valita 2-10 pelaajaa. Käyttäjän valitsema pelaajamäärä tuo näkyviin valitun määrän tekstikenttiä, joihin pelaajien nimet syötetään.
 
-Käyttäjän valitessa osallistujamäärän, alasvetovalikon onClick-käsittelijä kutsuu **handlePlayerNumber**-funktiota, joka muokkaa nimitaulukon pituuden vastaamaan valittua osallistujamäärää.
+![Pelaajien määrän syöttäminen käyttöliittymässä](readmeImages/image-1.png)
+
+Käyttäjän valitessa osallistujamäärän, alasvetovalikon onChange-käsittelijä kutsuu **handlePlayerNumber**-funktiota, joka muokkaa nimitaulukon pituuden vastaamaan valittua osallistujamäärää.
 
 ```JSX
 <>
@@ -275,14 +304,21 @@ Käyttäjän valitessa osallistujamäärän, alasvetovalikon onClick-käsittelij
     label="player"
     onChange={handlePlayerNumber}
     >
-    <MenuItem value={1}>1</MenuItem>
-    {/*valuet 2-10 jätetty pois sitaatista luettavuuden vuoksi*/}
+      <MenuItem value={2}>2</MenuItem>
+      <MenuItem value={3}>3</MenuItem>
+      <MenuItem value={4}>4</MenuItem>
+      <MenuItem value={5}>5</MenuItem>
+      <MenuItem value={6}>6</MenuItem>
+      <MenuItem value={7}>7</MenuItem>
+      <MenuItem value={8}>8</MenuItem>
+      <MenuItem value={9}>9</MenuItem>
+      <MenuItem value={10}>10</MenuItem>
 </Select>
-                </>
-                //JATKUU SEURAAVISSA SITAATEISSA.
+    </>
+    //JATKUU SEURAAVISSA SITAATEISSA.
 ```
 
-**handlePlayerNumber** tallentaa käyttäjän syöttämän osallistujamäärän muuttujaan **playerCount** ja asettaa sen tilamuuttujan **playerNumber**-arvoksi. **Array.from(previousNames)=>** luo uuden taulukon, jonka pituudeksi tulee muuttujan **playerCount** arvo ja indeksiksi jokaisen yksittäisen olion paikka taulukossa. Taulukko tallennetaan tilamuuttujan **playerNames**-arvoksi
+**handlePlayerNumber** tallentaa käyttäjän syöttämän osallistujamäärän muuttujaan **playerCount** ja asettaa sen tilamuuttujan **playerNumber**-arvoksi. **Array.from** luo uuden taulukon, jonka pituus määräytyy **playerCount**-arvon perusteella. Sen muodostusfunktio käy indeksit läpi siten, että aiemmin syötetty nimi säilytetään, jos se löytyy kyseisestä kohdasta. Muuten siihen asetetaan tyhjä merkkijono. Uusi taulukko asetetaan **playerNames**-tilaan.
 **previousNames[index] ?? "",** hakee aiemmin syötetyn nimen ja palauttaa oikeanpuoleisen arvon, jos vasemmanpuoleinen arvo on null tai undefined. Täten jos nimi löytyy aikaisemmasta taulukosta, se säilytetään. Mikäli nimi ei löydy, kyseiseen kohtaan tallennetaan tyhjä merkkijono ja osallistujien nimikentät pysyvät ajan tasalla valitun määrän kanssa.
 
 ```TypeScript
@@ -325,47 +361,49 @@ Kentän avaimeksi tulee **index**, jolloin listan alkiot saadaan erotetuksi tois
 
 Koska tehtävässä edellytettiin nimien syöttäminen yksitellen ja järjestyksessä, päätin asettaa tekstikentille disabled-arvon, joka poistaa tekstikentän käytöstä, jos seuraavat ehdot täyttyvät:
 
-- **index > 0** = Tekstikenttä on pois käytöstä, jos sen indeksiarvo on 0.
-- **!playerNames[index - 1]** = Tekstikenttä on pois käytöstä, jos edellisen indeksipaikan omaavalle tekstikentälle ei ole annettu arvoa.
+- **index > 0** tarkoittaa, että ehto koskee toista ja sitä seuraavia tekstikenttiä.
+- **!playerNames[index - 1].trim()** tarkoittaa, ettei edelliseen kenttään ole syötetty nimeä, tai siinä on vain välilyöntejä.
 
-Kierrosmäärän syöttäminen tapahtuu alasvetovalikossa, josta käyttäjä voi valita 1-10 kierrosta.
+Näin varmistetaan, että seuraava kenttä on pois käytöstä, kunnes edelliseen kenttään on syötetty nimi.
+
+Kierrosmäärän syöttäminen tapahtuu alasvetovalikossa, josta käyttäjä voi valita 2-10 kierrosta.
 
 ```JSX
 <FormControl fullWidth>
-                <InputLabel id="how-many-rounds">Rounds</InputLabel>
-                <Select
-                  labelId="round"
-                  id="round"
-                  value={roundNumber}
-                  label="round"
-                  disabled={
-                    !playerNumber ||
-                    !playerNames.every((name) => name.trim() !== "")
-                  }
-                  onChange={handleRoundNumber}
-                >
-                  <MenuItem value={1}>1</MenuItem>
-                  <MenuItem value={2}>2</MenuItem>
-                  <MenuItem value={3}>3</MenuItem>
-                  <MenuItem value={4}>4</MenuItem>
-                  <MenuItem value={5}>5</MenuItem>
-                  <MenuItem value={6}>6</MenuItem>
-                  <MenuItem value={7}>7</MenuItem>
-                  <MenuItem value={8}>8</MenuItem>
-                  <MenuItem value={9}>9</MenuItem>
-                  <MenuItem value={10}>10</MenuItem>
-                </Select>
-              </FormControl>
+  <InputLabel id="how-many-rounds">Rounds</InputLabel>
+  <Select
+    labelId="round"
+    id="round"
+    value={roundNumber}
+    label="round"
+    disabled={
+      !playerNumber ||
+      !playerNames.every((name) => name.trim() !== "")
+    }
+    onChange={handleRoundNumber}
+  >
+    <MenuItem value={1}>1</MenuItem>
+    <MenuItem value={2}>2</MenuItem>
+    <MenuItem value={3}>3</MenuItem>
+    <MenuItem value={4}>4</MenuItem>
+    <MenuItem value={5}>5</MenuItem>
+    <MenuItem value={6}>6</MenuItem>
+    <MenuItem value={7}>7</MenuItem>
+    <MenuItem value={8}>8</MenuItem>
+    <MenuItem value={9}>9</MenuItem>
+    <MenuItem value={10}>10</MenuItem>
+  </Select>
+</FormControl>
 ```
 
 Valikko on poistettu käytöstä seuraavilla **disabled** ehdoilla:
 
-- **!playerNumber** = Jos pelaajamäärää ei ole asetettu
-- **!playerNames.every((name) => name.trim() !== "")** = Jos jokin playerNames-kentän arvoista on tyhjä.
+- **!playerNumber** tarkoittaa, että pelaajamäärää ei ole asetettu
+- **!playerNames.every((name) => name.trim() !== "")** tarkoittaa, että yksikin nimistä puuttuu tai sisältää pelkkiä välilyöntejä.
 
 Tällöin kierrosmäärän valitseminen saadaan toteutetuksi vasta silloin, kun pelaajien määrä ja nimet on ilmoitettu.
 
-> **HUOMIO** Alasvetovalikkojen määrän lisääminen syötetyn pelaajamäärän perusteella osoittautui itselleni turhan kunnianhimoiseksi tavoitteeksi ja aikani tämän kanssa kamppailtuani pyysin tekoälyä näyttämään ratkaisun. Kyseinen osa on siis tekoälyn (Copilot Fusion) antamaa koodia.
+> **HUOMIO** Alasvetovalikkojen määrän lisääminen syötetyn pelaajamäärän perusteella osoittautui itselleni turhan kunnianhimoiseksi tavoitteeksi ja aikani tämän kanssa kamppailtuani pyysin tekoälyä näyttämään ratkaisun. Kyseinen osa on siis tekoälyn antamaa koodia.
 
 Pelin aloituspainikkeen aktivoimista varten loin **isStartDisabled** ja tilamuuttujat, joilla tarkistetaan että käyttäjä on syöttänyt pelin käynnistämiseen tarvittavat tiedot.
 
@@ -380,7 +418,7 @@ Pelin aloituspainikkeen aktivoimista varten loin **isStartDisabled** ja tilamuut
     !hasRoundsSelected;
 ```
 
-Muuttuja on tyypitelty boolean-arvoksi ja sen arvo on tosi, jos yksikin sen ehdoista täyttyy. Muuttujaa käytetään JSX-rakenteeseen upotetussa aloituspainikkeessa, joka on poistettu käytöstä aina silloin, kun **isStartDisabled** on arvoltaan **true**.
+Muuttuja on tyypitelty boolean-arvoksi ja sen arvo on tosi, jos yksikin sen ehdoista täyttyy. Eli joko kilpailun nimi puuttuu, osallistujien määrä on vähemmän kuin kaksi, tai kierrosmäärää ei ole valittu. Muuttujaa käytetään JSX-rakenteeseen upotetussa aloituspainikkeessa, joka on poistettu käytöstä aina silloin, kun **isStartDisabled** on arvoltaan **true**.
 
 ```JSX
 <>
@@ -388,13 +426,12 @@ Muuttuja on tyypitelty boolean-arvoksi ja sen arvo on tosi, jos yksikin sen ehdo
             variant="contained"
             disabled={isStartDisabled}
             onClick={handleStart}
-          >
-Start
+          > Start
 </Button>
 
 ```
 
-Tällöin painike aktivoituu vasta silloin, kun aloittamiseen tarvittavat tiedot on syötetty. Painike kutsuu handleStart-funktiota, joka aloittaa uuden kilpailun.
+Tällöin painike aktivoituu vasta silloin, kun aloittamiseen tarvittavat tiedot on syötetty. Painike kutsuu **handleStart**-funktiota, joka aloittaa uuden kilpailun.
 
 ```TypeScript
   // Validate the form and submit the new competition.
@@ -427,7 +464,7 @@ Uuden kilpailun tiedot tallennetaan **newCompetitionInfo**-olioon, joka noudatta
 
 ## Vaatimus 3
 
-Kierrostulosta seurataan **RoundScores.tsx**-komponentissa, johon aluksi tuodaan Kontekstista **useCompetition**-funktio ja **RoundResults**-rajapinta.
+Kierroskohtaista tulosseurantaa käsitellään **RoundScores.tsx**-tiedostossa. Siihen tuodaan kontekstista **useCompetition**-funktio ja **RoundResult**-tyyppi.
 
 ```TypeScript
 import {
@@ -444,7 +481,7 @@ export interface RoundResult {
 }
 ```
 
-Lisäksi päätin tässä komponentissa hyödyntää propia, jolla komponentti voi vastaanottaa pelin lopettamiseen käytettävän funktion. Tätä ei ollut järkevää tehdä kontekstissa, koska **onGameFinished**-funktiota ei tarvita useissa eri komponenteissa.
+Komponentti vastaanottaa **onGameFinished**-propin, jota kutsutaan viimeisen kierroksen tulosten tallentamisen jälkeen. **App.tsx** käsittelee tällöin kutsun ja siirtyy näyttämään pelin lopputulokset.
 
 ```TypeScript
 interface RoundScoresPropr {
@@ -452,7 +489,7 @@ interface RoundScoresPropr {
 }
 ```
 
-**RoundResult**-komponentti ottaa propsina vastaan **onGameFinished**-funktion ja purkaa sen aaltosulkeilla ominaisuudesta muuttujaksi, jolloin sitä voidaan käyttää komponentin sisällä. Seuraavaksi kilpailukontekstista haetaan tarvittavat tiedot.
+FollowRoundResult-komponentti vastaanottaa **onGameFinished**-funktion propina. Parametrin olio puretaan aaltosulkeilla, jolloin funktio saadaan käyttöön komponentin sisällä.
 
 ```TypeScript
 const FollowRoundResult = ({ onGameFinished }: RoundScoresPropr) => {
@@ -463,8 +500,7 @@ const FollowRoundResult = ({ onGameFinished }: RoundScoresPropr) => {
   } = useCompetition();
 ```
 
-- **activeCompetition** sisältää käynnissä olevan kilpailun tiedot. -**roundResult** sisältää tallennetut kierrostulokset.
-- **saveRoundResult** nimetään uudestaan **trackRoundResult**-nimiseksi, jolloin sen käyttö on komponentissa selkeämpää.
+**activeCompetition** sisältää käynnissä olevan kilpailun tiedot ja **roundResult** tallennetut kierrostulokset. Kontekstin **trackRoundResult**-funktio nimetään komponentissa paikallisesti **saveRoundResult**-nimiseksi, jolloin sen käyttötarkoitus komponentissa on selkeämpää.
 
 Kierrostuloksen seuraamista varten on luotu kaksi tilamuuttujaa
 
@@ -476,15 +512,14 @@ Kierrostuloksen seuraamista varten on luotu kaksi tilamuuttujaa
   >({});
 ```
 
-- **roundNumber** = koko pelin kierrostulokset.
-- **scoresByParticipant** yksittäisen pelaajan kierrostulokset.
+**roundNumber** ilmaisee parhaillaan käsiteltävän kierroksen numeron. Se alkaa arvosta 1 ja kasvaa seuraavaan kierrokseen siirryttäessä. **scoresByParticipant** säilyttää nykyiselle kierrokselle syötetyt pisteet osallistujan tunnisteen perusteella Arvot ovat merkkijonoja, eikä niitä ole oletuksena tallennettu ennen kierroksen vahvistamista.
 
 Käyttöliittymässä käyttäjälle renderöidään näkymä, jossa näkyy käynnissä oleva kierros, osallistujien nimet ja kokonaispisteet, syötekentät kierrospisteillä ja painike, jolla siirrytään seuraavaan kierrokseen.
-![Kierrosseuranta käyttöliittymässä](image-2.png)
+![Kierrosseuranta käyttöliittymässä](readmeImages/image-2.png)
 
-Käynnissä oleva kierros sekä kokonaiskierrosmäärä näytetään JSX rakenteessa string-literal syntaksilla.
+Käynnissä oleva kierros sekä kokonaiskierrosmäärä näytetään JSX rakenteessa template literal merkkijonon avulla.
 
-```TypeScript
+```JSX
 <>
 <Stack direction="column" spacing={2}>
   <h2>{`Round ${roundNumber}/${activeCompetition?.number_of_rounds}`}</h2>
@@ -492,14 +527,13 @@ Käynnissä oleva kierros sekä kokonaiskierrosmäärä näytetään JSX rakente
 </>
 ```
 
-- **{Round ${roundNumber}** = kyseessä oleva kierros
-- **${activeCompetition?.number_of_rounds}** = hakee kokonaiskierrosten määrän activeCompetition- tilasta.
+- **${roundNumber}** näyttää kyseisen kierroksen numeron.
+- **${activeCompetition?.number_of_rounds}** näyttää kilpailulle määritetyn kokonaiskierrosmäärän.
+- Koko otsikko näytetään siis esimerkiksi muodossa _Round 1/5_
 
-![Kierrostulos käyttöliittymässä](image-4.png)
+![Kierrostulos käyttöliittymässä](readmeImages/image-4.png)
 
-npx prisma studio --url "file://$(pwd)/dev.db"
-
-Kunkin käyttäjän kierrostulos tallennetaan muuttujaan **totalPoints** .
+Kunkin käyttäjän kierrostulos lasketaan yhteen ja summa tallennetaan muuttujaan **totalPoints** .
 
 ```JSX
 
@@ -518,8 +552,9 @@ Kunkin käyttäjän kierrostulos tallennetaan muuttujaan **totalPoints** .
           </Stack>
 ```
 
-map() käy yksitellen läpi jokaisen **activeCompetition**- taulukon osallistujan. Saadusta taulukosta valitaan filter() metodilla vain ne oliot, joiden **participant_id**-arvo vastaa käsiteltävän osallistujan id-numeroa. Näin saadaan kerättyä yksittäisen osallistujan kierrostulokset, jotka lasketaan yhteen reduce()-metodilla.
-![Pelaajakohtainen kierrostulos käyttöliittymässä](image-3.png)
+map() käy läpi **activeCompetition**-olion **participants**-taulukon osallistujat. Saadusta taulukosta valitaan filter() metodilla vain ne oliot, joiden **participant_id**-arvo vastaa käsiteltävän osallistujan id-numeroa. Näin saadaan kerättyä yksittäisen osallistujan kierrostulokset, jotka lasketaan yhteen reduce()-metodilla.
+
+![Pelaajakohtainen kierrostulos käyttöliittymässä](readmeImages/image-3.png)
 
 Pelaajan nimi ja kierrostulos renderöidään JSX-rakenteessa.
 
@@ -548,10 +583,10 @@ Pelaajan nimi ja kierrostulos renderöidään JSX-rakenteessa.
   </Stack>
 ```
 
-- Typography-kentissä näytetään pelaajan nimi ja kokonaispistemäärä.
-- Textfield kentän labeliksi tulee pelaajan nimi, sekä lyhyt havainnollistava selitys kentän käyttötarkoituksesta.
+- **Typography**-kentissä näytetään pelaajan nimi ja kokonaispistemäärä.
+- **TextField**-kentän label sisältää osallistujan nimen ja tekstin _“total / 5 throws”_. Kenttään syötetään osallistujan kyseisen kierroksen yhteispistemäärä.
 - **value={scoresByParticipant[participant.participant_id] ?? ""}** hakee kenttään arvon **scoresByParticipant**-tilamuuttujasta id-tunnisteen perusteella. Jos kenttään ei ole asetettu pistemäärää, **?? ""** näyttää tyhjän merkkijonon.
-- onChange-käsittelijä lisää osallistujan pisteet **scoresByParticipant**-taulukkoon. **...previous** kopioi aiemmat pisteet uuteen olioon, joka vastaa osallistujan **participant_id- arvoa**. Tällöin yksittäisen kierrostuloksen päivittäminen ei muuta muiden osallistujien pisteitä
+- onChange-käsittelijä lisää osallistujan pisteet **scoresByParticipant**-taulukkoon. **...previous** kopioi aiemmat osallistujakohtaiset syöttöarvot uuteen olioon. Sen jälkeen nykyisen osallistujan pistearvo asetetaan avaimeen, jonka nimi on hänen **participant_id**-arvonsa.
 
 > **Huomio:** Käytin yksittäisen osallistujan kierroskohtaisen pistemäärän laskemiseen tekoälyä. Yritin itse ratkaista tätä ensin yksin, sitten tekoälyn antamien sanallisten vinkkien kautta, mutta lopulta päädyin pyytämään havainnollistavan koodiesimerkin, jonka pohjalta rakensin alla olevan toiminnon.
 
@@ -567,13 +602,13 @@ activeCompetition?.participants.map((participant) => {
 
 ```
 
-> **Huomio2:** \_Ohjeistuksessa käskettiin toteuttamaan tehtävä suomalaisen mökkitikan muodossa, jossa heittoja on 5 kappaletta ja maksimipisteet ovat 50 pistettä/kierros. En ole varma, tarkoittiko tämä sitä, että vain pisterajoitukset tulee huomioida, vai olisiko heittoseura edellyttänyt omaa komponenttiaan. Tehtävä on valmiiksi jo varsin laaja, joten en ohjelmoinut erillistä seurantaa heittojen määrää varten.
+> **Huomio2:** Ohjeistuksessa käskettiin toteuttamaan tehtävä suomalaisen mökkitikan muodossa, jossa heittoja on 5 kappaletta ja maksimipisteet ovat 50 pistettä/kierros. En ole varma, tarkoittiko tämä sitä, että vain pisterajoitukset tulee huomioida, vai olisiko heittoseuranta edellyttänyt omaa komponenttiaan. Tehtävä on valmiiksi jo varsin laaja, joten en ohjelmoinut erillistä seurantaa heittojen määrää varten.
 
 > **Huomio3:** Vaatimuksen 3 määrittelyssä käskettiin huomioimaan maksimaalinen kierroskohtainen pistemäärä (max 50 pistettä/kierros). Toteutin pisterajoituksen kuitenkin kierrospainikkeen yhteydessä, joten koin paremmaksi välttää toistoa jo valmiiksi pitkässä raportissa, joten esittelen sen vaatimusta 4 raportoidessa.
 
 ## Vaatimus 4.
 
-Kierrosseurantaan käytettävä painike on tehty **RoundScores.tsx**-komponentissa.
+Kierrostulosten vahvistamista ja seuraavaan kierrokseen siirtymistä ohjaava painike on tehty **RoundScores.tsx**-komponentissa.
 
 ```JSX
 <>
@@ -594,20 +629,20 @@ Kierrosseurantaan käytettävä painike on tehty **RoundScores.tsx**-komponentis
           }
         >
           {activeCompetition && roundNumber < activeCompetition.number_of_rounds
-            ? `Move to round ${roundNumber + 1}`
+            ? `Move to round ${roundNumber + 1} / ${activeCompetition.number_of_rounds}`
             : "End game"}
         </Button>
 ```
 
-Jotta virheellisiä kierrostuloksia ei tallennettaisi, asetin painikkeen aktivoitumaan vasta, kun jokaisen käyttäjän kierrostulokset on merkitty. Käytin tähän some()-metodia, joka käy taulukon **activeCompetition?.participants** läpi ja palauttaa arvon **true**, jos ehto **!scoresByParticipant** täyttyy minkään taulukon alkion kohdalla. Lisäksi disabled-lohko tarkistaa myös, etteivät osallistujan pisteet ole yli 50 tai alle 0.
+Painike on pois käytöstä, kun jonkin osallistujan pistemäärä puuttuu, tai on alle 0 tai yli 50. Painike aktivoituu vasta, kun jokaiselle osallistujalle on annettu sallitulla välillä oleva pistemäärä. Tässä käytin some()-metodia tarkistamaan osallistujat ja palauttamaan true, jos vähintään yhden osallistujan pistemäärä puuttuu **scoresByParticipant**-oliosta.
 
-Koska painikkeen sisältö muuttuu viimeisellä kierroksella, tein sen sisältötekstiin ternary-ehtorakenteen, joka tarkistaa maksimikierrosmäärän **activeCompetition**- tilasta ja vertaa sitä **roundNumber**-tilan arvoon. Mikäli kierroksen numero on pienempi, kuin kierrosten kokonaislukumäärä, renderöidään painikkeeseen teksti, joka ilmoittaa siirtymisestä seuraavaan kierrokseen. Tämä saadaan ottamalla **roundNumber** tilan arvo ja lisäämällä siihen 1 string-literal syntaksissa.
+Koska painikkeen sisältö muuttuu viimeisellä kierroksella, tein sen sisältötekstiin ternary-ehtorakenteen, joka tarkistaa maksimikierrosmäärän **activeCompetition**- tilasta ja vertaa sitä **roundNumber**-tilan arvoon. Mikäli kierroksen numero on pienempi kuin kierrosten kokonaislukumäärä, renderöidään painikkeeseen teksti, joka ilmoittaa siirtymisestä seuraavaan kierrokseen. Tämä saadaan ottamalla **roundNumber** tilan arvo ja lisäämällä siihen 1 template literal-merkinnällä.
 
-![Kierrosmäärän seurauspainike käyttöliittymässä](image-5.png)
+![Kierrosmäärän seurauspainike käyttöliittymässä](readmeImages/image-5.png)
 
 Jos kuluvan kierroksen arvo on yhtä suuri, kuin pelin maksimikierrosmäärä, painikkeeseen renderöidään teksti "End game".
 
-![Kierrosmäärän seurauspainike käyttöliittymässä / viimeinen kierros.](image-6.png)
+![Kierrosmäärän seurauspainike käyttöliittymässä / viimeinen kierros.](readmeImages/image-6.png)
 
 Jotta myös painikkeen toiminta muuttuisi viimeisellä kierroksella, tein komponenttiin asynkronisen funktion **handleButtonClick**, jota kutsutaan painikkeen onClick-käsittelijässä.
 
@@ -627,9 +662,9 @@ Jotta myös painikkeen toiminta muuttuisi viimeisellä kierroksella, tein kompon
   };
 ```
 
-**if(!activeCompetition)** tarkistaa ensin, onko kilpailu aktiivinen. Jos se ei ole, return-keskeyttää suorituksen.
+**if(!activeCompetition)** tarkistaa ensin, onko aktiivinen kilpailu olemassa. Jos ei ole, return päättää funktion suorituksen.
 
-Mikäli kilpailu on aktiivinen, funktio kutsuu kierrostulokset tallentavaa **handleRoundResults**-funktiota.**await** odottaa, että kierrostulokset on tallennettu, ennne seuraavaa toimintoa.
+Mikäli kilpailu on aktiivinen, funktio kutsuu **handleRoundResults**-funktiota ja **await** odottaa, että kierrostulokset on tallennettu, ennen seuraavaa toimintoa.
 
 ```TypeScript
   const handleRoundResults = async () => {
@@ -663,10 +698,23 @@ Kun kierrostulokset on tallennettu, suoritus palaa **handleButtonClick** funktio
       setRoundNumber((currentRound) => currentRound + 1);
     }
   };
+```
+
+Mikäli kierrosnumero on suurempi tai yhtä suuri, kuin kierrosten maksimimäärä, kutsutaan propina tuotua **onGameFinished()**-funktiota. Selitän funktion toiminnan tarkemmin raportin myöhemmässä vaiheessa.
+
+```JSX
+  await handleRoundResults();
+    if (roundNumber >= activeCompetition.number_of_rounds) {
+      onGameFinished();
+    } else {
+      setScoresByParticipant({});
+      setRoundNumber((currentRound) => currentRound + 1);
+    }
+  };
 
 ```
 
-Mikäli kierrosnumero on suurempi tai yhtä suuri, kuin kierrosten maksimimäärä, kutsutaan propina tuotua **onGameFinished()**-funktiota. Muussa tapauksessa siirrytään seuraavaan kierrokseen, jolloin **setScoresByParticipant({})** tyhjentää kierrospisteiden syötekentän ja **roundNumber** arvoon lisätään yksi.
+Muussa tapauksessa siirrytään seuraavaan kierrokseen, jolloin **setScoresByParticipant({})** tyhjentää kierrospisteiden syötekentän ja **roundNumber** arvoon lisätään yksi.
 
 ```TypeScript
   await handleRoundResults();
@@ -702,7 +750,7 @@ Mikäli kierrosnumero on suurempi tai yhtä suuri, kuin kierrosten maksimimäär
 
 ## Vaatimus 5.
 
-Pelin tietojen näyttäminen toteutettiin komponentissa **GameResults.tsx**, johon tuodaan propina kilpailun tiedot **Competition**-rajapinnan mukaisena oliona, sekä **onBack**-funktio, jota käytetään paluupainikkeessa.
+Lopputulosnäkymä toteutettiin komponentissa **GameResults.tsx**, joka vastaanottaa propseina kilpailun tiedot **Competition**-tyyppiset tiedot sekä **onBack**-funktion, jota käytetään paluupainikkeessa.
 
 ```TypeScript
 interface GameResultsProps {
@@ -711,7 +759,7 @@ interface GameResultsProps {
 }
 ```
 
-Lisäksi kontekstista tuodaan kierrostuloksia merkitsevä **RoundResult**
+Komponentti hakee kontekstitiedostosta **roundResult**-tilan, joka sisältää tallennetut kierrostulokset.
 
 ```TypeScript
  const { roundResult } = useCompetition();
@@ -732,9 +780,9 @@ const results = competition.participants
     .sort((a, b) => b.totalPoints - a.totalPoints);
 ```
 
-Operaation ensimmäisessä vaiheessa osallistujalista käydään läpi map()-metodilla ja luodaan uusi taulukko, jonka jokainen olio sisältää osallistujan alkuperäiset tiedot ja kaikilla kierroksilla keräämät kokonaispisteet. Seuraavaksi filter() valitsee **roundResult**-taulukosta vain ne kierrostulokset, joiden **participant_id** vastaa käsiteltävän osallistujan tunnistenumeroa. reduce()laskee valittujen kierrostulosten pisteet yhteen, jolloin joikaisen osallistujan kokonaispistemäärä saadaan laskettua. Lopuksi sort()-asettaa taulukon laskevaanjärjestykseen kokonaispisteiden perusteella.
+map() muodostaa osallistujista uuden taulukon, jonka jokaisen osallistujan kohdalla filter() valitsee **roundResult**-taulukosta hänen tunnistettaan vastaavat kierrostulokset. reduce() laskee niiden pisteet yhteen ja summa tallennetaan osallistujan **totalPoints**-arvoksi. Lopuksi sort() järjestää tulostaulukon laskevaan järjestykseen kokonaispisteiden perusteella siten, että eniten pisteitä saanut osallistuja on ensimmäisenä.
 
-![Lopputulosnäkymä käyttöliittymässä](image-7.png)
+![Lopputulosnäkymä käyttöliittymässä](readmeImages/image-8.png)
 
 Osallistujien tunnisteet kerätään **participantIds**-muuttujaan muodostettavaan **set**-tietorakenteeseen. Koska **set**-rakenne sisältää vain yksilöllisiä arvoja, voi sama tunniste esiintyä siinä vain kerran.
 
@@ -744,7 +792,7 @@ const participantIds = new Set(
   );
 ```
 
-Rakenteen sisälä oleva map() käy osallistujalistan läpi ja poimii jokaisen osallistujan **participant_id**-arvon.
+map() käy osallistujalistan läpi ja muodostaa taulukon osallistujien **participant_id**-arvoista. Set-rakenne sisältää nämä tunnisteet yksilöllisinä arvoina.
 
 Seuraavaksi muuttujassa **hasResults** varmistetaan some()-metodilla, että tallennetuista kierrostuloksista löytyy vähintään yksi tulos, joka kuuluu kyseisen kilpailun osallistujalle.
 
@@ -773,7 +821,7 @@ Voittaja tallennetaan muuttujaan **winners**, joka tarkistaa ensin, onko **hasRe
 
 Jos näin on, taulukosta haetaan filter()-metodilla kaikki osallistujat, joiden kokonaispistemäärä on yhtä suuri, kuin muuttujan **highestScore** arvo. Muussa tapauksessa **winners** saa arvokseen tyhjän taulukon.
 
-JSX-rakenteessa tarkistetaan ensin **winners**-taulukon pituus. Jos se on tasan 1, käyttöliittymään renderöidään voittajan nimi ja pistemäärä.
+JSX-rakenteessa tarkistetaan ensin **winners**-taulukon pituus. Mikäli voittajia on useita, **winners** käydään läpi map-metodilla ja tekstikenttään renderöidään lista voittajien nimistä pilkulla eroteltuna. Muussa tapauksessa näytetään vain eniten pisteitä saaneen pelaajan tiedot.
 
 ```JSX
  <Stack>
@@ -796,33 +844,27 @@ JSX-rakenteessa tarkistetaan ensin **winners**-taulukon pituus. Jos se on tasan 
 
 ```
 
-Mikäli voittajia on useita, **winners** käydään läpi map-metodilla ja tekstikenttään renderöidään lista voittajien nimistä pilkulla eroteltuna.
+Pistejärjestykseen asetettu osallistujalista on JSX-rakenteessa asetettu voittajat näyttävän komponentin alle, jolloin voittajien tiedot näytetään osallistujalistan yläpuolella.
 
 ```JSX
  <Stack>
-        <>
-          {winners.length === 1 ? (
-            <Typography>
-              {" "}
-              Winner is {winners[0].participant.participant_name} with{" "}
-              {winners[0].totalPoints} points
+       {results.map(({ participant, totalPoints }, index) => (
+            <Typography key={participant.participant_id}>
+              {index + 1}. {participant.participant_name} — {totalPoints}{" "}
+              points.
             </Typography>
-          ) : winners.length > 1 ? (
-            <Typography>
-              Draw: Winners are:{" "}
-              {winners
-                .map(({ participant }) => participant.participant_name)
-                .join(", ")}{" "}
-            </Typography>
-          ) : (
-            <Typography>No Game data</Typography>
-          )}
+          ))}
+          <Button onClick={onBack}>Back</Button>
+        </>
+
 
 ```
 
+![Käyttöliittymän kilpailuyhteenveto](readmeImages/image-8.png)
+
 ## Vaatimus 6
 
-Jotta paluupainikkeen toiminta olisi selkeämpää, kuvaan tässä vaiheessa lyhyesti **App.tsx**-komponentin rakennetta. En koe mielekkääksi liittää lainausta JSX-rakenteesta raporttiini, sillä kyseessä olisi varsin pitkä lainaus, joka hankaloittaisi tekstin luettavuutta. Selityksen kannalta on riittävää ymmärtää, että **App.tsx**-komponentin JSX-rakenteessa käyttöliittymä valitaan kilpailun tilan perusteella. Jos aktiivista kilpailua ei ole, näytetään kilpailun aloitusnäkymä ja aiempien kilpailujen lista. Valitun kilpailun tulokset avautuvat dialogiin. Jos aktiivinen kilpailu on käynnissä ja tuloksia ei vielä näytetä, renderöidään kierrosten pisteensyöttö. Viimeisen kierroksen jälkeen **showResults**-tila vaihtuu todeksi, jolloin näytetään pelin tulokset. Ehtorakenne varmistaa, että käyttäjälle näkyy kerrallaan tilanteeseen sopiva näkymä.
+Jotta paluupainikkeen toiminta olisi selkeämpää, kuvaan tässä vaiheessa lyhyesti **App.tsx**-komponentin rakennetta. En koe mielekkääksi liittää lainausta JSX-rakenteesta raporttiini, sillä kyseessä olisi varsin pitkä lainaus, joka hankaloittaisi tekstin luettavuutta. Selityksen kannalta on riittävää ymmärtää, että **App.tsx**-komponentin JSX-rakenteessa käyttöliittymä valitaan kilpailun tilan perusteella. Jos aktiivista kilpailua ei ole, näytetään kilpailun aloitusnäkymä ja aiempien kilpailujen lista. Valitun kilpailun tulokset avautuvat dialogiin. Jos aktiivinen kilpailu on käynnissä ja tuloksia ei vielä näytetä, renderöidään kierrosten pisteensyöttö. Viimeisen kierroksen jälkeen **showResults**-tila vaihtuu todeksi, jolloin näytetään pelin tulokset. Ehtorakenne varmistaa, että käyttäjälle näkyy kerrallaan tilanteeseen sopiva näkymä. Kilpailulistassa näkyvän kilpailun nimeä klikkaamalla GamesList välittää valitun kilpailun **App.tsx**-komponentille. Valitun kilpailun tulosyhteenveto avataan dialogiin ja juuri päättyneen kilpailun tulokset näytetään puolestaan varsinaisessa lopputulosnäkymässä
 
 Paluupainike toteutetaan propina välitettävällä **onBack** funktiolla, jota kutsutaan paluupainikkeen onClick-käsittelijässä.
 
@@ -832,7 +874,7 @@ Paluupainike toteutetaan propina välitettävällä **onBack** funktiolla, jota 
 
 Funktio luodaan **App.tsx**-komponentin JSX-rakenteessa, josta se välitetään **GameResults.tsx**-komponentille. Tästä syystä sen tuominen propina oli kontekstia luontevampaa, sillä **onBack**-funktiota tarvitaan vain näissä kahdessa komponentissa.
 
-Kun **onBack**-funktio välitetään paluupainikkeelle, se asettaa **App.tsx**-komponentin **selectedCompetition** tilan arvoksi **null**. Tällöin **App.tsx** ehtorakenne renderöi käyttäjälle pelkän aloitusnäkymän.
+Kun **onBack**-funktio välitetään paluupainikkeelle, se asettaa **App.tsx**-komponentin **selectedCompetition** tilan arvoksi **null**. Tällöin **App.tsx** ehtorakenne renderöi käyttäjälle pelkän aloitusnäkymän ja sulkee dialogin, jolloin näkyviin jää etusivu ja kilpailulista.
 
 ```JSX
 
@@ -843,7 +885,7 @@ Kun **onBack**-funktio välitetään paluupainikkeelle, se asettaa **App.tsx**-k
 
 ```
 
-Tilanteessa, jossa käyttäjälle näytetään juuri päättyneen pelin tiedot, **selectedCompetition**-arvon tyhjentäminen ei kuitenkaan toimi, koska **activeCompetition**-arvo ei ole tyhjä, joten käyttäjä ohjattaisiin etusivun sijaan takaisin kilpailunäkymään. Tästä syystä tein kontekstitiedostoon **returnToHome**-funktion, joka asettaa **ActiveCompetition**-arvon nollaksi.
+Tilanteessa, jossa käyttäjälle näytetään juuri päättyneen pelin tiedot, pelkkä **selectedCompetition**-arvon tyhjentäminen ei kuitenkaan toimi, koska **activeCompetition**-arvo ei ole tyhjä, joten käyttäjä ohjattaisiin etusivun sijaan takaisin kilpailunäkymään. Tästä syystä tein kontekstitiedostoon **returnToHome**-funktion, joka asettaa **activeCompetition**-arvoksi null.
 
 ```TypeScript
 const returnToHome = (): void => {
@@ -851,4 +893,17 @@ const returnToHome = (): void => {
   };
 ```
 
-Juuri päättyneen pelin tiedot sulkiessa **returnToHome**-funktio välitetään **GamesList.tsx**-komponentille **onBack**-funktion yhteydessä. Tällöin aktiivinen kilpailu suljetaan ja **selectedCompetition** asetetaan muotoon **null**, jolloin käyttöliittymä renderöi sovelluksen etusivun.
+Juuri päättyneen kilpailun tulosnäkymässä **App.tsx** välittää **GameResults**-komponentille **onBack**-funktion. Funktio tyhjentää **showResults**- ja **selectedCompetition**-tilat sekä kutsuu **returnToHome**-funktiota, joka asettaa aktiivisen kilpailun arvoksi null. Tämän jälkeen sovellus palaa etusivulle, jossa kilpailulista näkyy. Pelattu kilpailu lisätään **competition** tilaan jo kilpailua luotaessa, joten se tulee näkyviin osana etusivun kilpailulistaa.
+
+```JSX
+            <GameResults
+              competition={activeCompetition}
+              onBack={() => {
+                {
+                  setShowResults(false);
+                  setSelectedCompetition(null);
+                  returnToHome();
+                }
+              }}
+            />
+```
